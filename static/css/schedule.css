@@ -1,0 +1,67 @@
+/* Loaded only on the schedule page; all rules stay inside its wrapper. */
+.love-app .schedule-page { background: linear-gradient(180deg, #fff5f9 0, #fffcfd 240px); }
+.love-app .schedule-page .schedule-section { max-width: 1000px; padding-block: 16px 40px; }
+.love-app .schedule-page .schedule-back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--muted); font-size: 12px; }
+.love-app .schedule-page .schedule-back:hover { color: var(--pink-deep); }
+.love-app .schedule-page .schedule-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-block: 6px 10px; }
+.love-app .schedule-page .schedule-heading h1 { color: var(--pink-deep); font-family: "Trebuchet MS", sans-serif; font-size: clamp(24px, 4vw, 28px); font-weight: 700; letter-spacing: .12em; line-height: 1.3; }
+.love-app .schedule-page .schedule-month-nav { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 4px; width: 320px; max-width: 100%; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.love-app .schedule-page .schedule-month-link { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 44px; border-radius: 8px; background: var(--pink-light); color: var(--pink-deep); font-size: 12px; white-space: nowrap; }
+.love-app .schedule-page .schedule-month-link:hover { background: #fbe2ed; }
+.love-app .schedule-page .schedule-month-link:focus-visible { outline-offset: 2px; }
+.love-app .schedule-page .schedule-month-link span { font-size: 20px; line-height: 1; }
+.love-app .schedule-page .schedule-month { min-width: 0; color: var(--pink-deep); text-align: center; font-size: 14px; }
+.love-app .schedule-page .schedule-month-caption { display: block; color: var(--muted); font-size: 10px; line-height: 1.4; }
+.love-app .schedule-page .schedule-month time { white-space: nowrap; }
+.love-app .schedule-page .schedule-month strong { margin-left: 3px; font-family: "Trebuchet MS", sans-serif; font-size: 24px; line-height: 1.2; }
+.love-app .schedule-page .schedule-guide { margin-bottom: 10px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.love-app .schedule-page .schedule-guide span { display: inline-block; }
+.love-app .schedule-page .schedule-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.love-app .schedule-page .schedule-day { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: stretch; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.love-app .schedule-page .schedule-date { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 7px 6px; border-right: 1px solid var(--line); background: #fffbfd; text-align: center; font-weight: 500; }
+.love-app .schedule-page .schedule-date time { display: flex; align-items: baseline; gap: 6px; }
+.love-app .schedule-page .schedule-date-number { font-family: "Trebuchet MS", sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.love-app .schedule-page .schedule-weekday { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.love-app .schedule-page .schedule-weekday-suffix { font-size: 10px; }
+.love-app .schedule-page .schedule-saturday .schedule-weekday { color: #3d70ac; }
+.love-app .schedule-page .schedule-sunday .schedule-weekday { color: #c34b63; }
+.love-app .schedule-page .schedule-day-content { min-width: 0; align-self: center; padding: 2px 12px; }
+.love-app .schedule-page .schedule-events { margin: 0; padding: 0; list-style: none; }
+.love-app .schedule-page .schedule-event { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: baseline; gap: 10px; padding-block: 3px; }
+.love-app .schedule-page .schedule-event + .schedule-event { border-top: 1px dashed var(--line); }
+.love-app .schedule-page .schedule-category { justify-self: start; min-width: 0; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: #f0eafa; color: #70548d; font-size: 11px; font-weight: 700; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
+.love-app .schedule-page .schedule-category:is([data-category*="live"], [data-category*="ライブ"]) { background: #ffe7ef; color: #a53a65; }
+.love-app .schedule-page .schedule-category:is([data-category*="event"], [data-category*="イベント"], [data-category*="握手"], [data-category*="特典"]) { background: #fff0d9; color: #886022; }
+.love-app .schedule-page .schedule-category:is([data-category*="media"], [data-category*="メディア"], [data-category*="tv"], [data-category*="テレビ"]) { background: #e4f1fc; color: #376c96; }
+.love-app .schedule-page .schedule-category:is([data-category*="radio"], [data-category*="ラジオ"]) { background: #eee8fb; color: #705199; }
+.love-app .schedule-page .schedule-category:is([data-category*="web"], [data-category*="配信"]) { background: #e1f4ef; color: #357566; }
+.love-app .schedule-page .schedule-category:is([data-category*="release"], [data-category*="リリース"]) { background: #f8eaf6; color: #8f4e84; }
+.love-app .schedule-page .schedule-category:is([data-category*="magazine"], [data-category*="雑誌"]) { background: #f4efdf; color: #79653a; }
+.love-app .schedule-page .schedule-event-link { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; min-height: 32px; padding-block: 4px; border-radius: 4px; font-size: 14px; line-height: 1.6; }
+.love-app .schedule-page .schedule-event-link > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.love-app .schedule-page .schedule-event-link:focus-visible { outline-offset: 1px; }
+.love-app .schedule-page .schedule-event-link:hover { color: var(--pink-deep); }
+.love-app .schedule-page .schedule-event-link:hover > span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.love-app .schedule-page .schedule-link-arrow { flex-shrink: 0; color: var(--pink); font-size: 15px; }
+.love-app .schedule-page .schedule-empty { padding-block: 2px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.love-app .schedule-page .schedule-is-today { border-color: #d8769e; box-shadow: 0 0 0 1px #d8769e; }
+.love-app .schedule-page .schedule-is-today .schedule-date { background: #fff0f6; }
+.love-app .schedule-page .schedule-is-today .schedule-date-number { color: var(--pink-deep); }
+.love-app .schedule-page .schedule-today-label { padding: 1px 6px; border-radius: 999px; background: var(--pink); color: #fff; font-family: "Trebuchet MS", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .06em; line-height: 1.3; }
+.love-app .schedule-page .schedule-unavailable { padding: 20px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--muted); text-align: center; font-size: 13px; }
+.love-app .schedule-page [hidden] { display: none; }
+
+@media (max-width: 640px) {
+    .love-app .schedule-page .schedule-section { padding-block: 12px 32px; }
+    .love-app .schedule-page .schedule-heading { flex-direction: column; align-items: stretch; gap: 10px; }
+    .love-app .schedule-page .schedule-month-nav { width: 100%; }
+    .love-app .schedule-page .schedule-day { grid-template-columns: 70px minmax(0, 1fr); }
+    .love-app .schedule-page .schedule-date { padding-inline: 4px; }
+    .love-app .schedule-page .schedule-date time { gap: 4px; }
+    .love-app .schedule-page .schedule-date-number { font-size: 22px; }
+    .love-app .schedule-page .schedule-weekday-suffix { display: none; }
+    .love-app .schedule-page .schedule-day-content { padding-inline: 8px; }
+    .love-app .schedule-page .schedule-event { grid-template-columns: 54px minmax(0, 1fr); gap: 6px; }
+    .love-app .schedule-page .schedule-category { padding-inline: 5px; }
+    .love-app .schedule-page .schedule-event-link { gap: 5px; }
+}

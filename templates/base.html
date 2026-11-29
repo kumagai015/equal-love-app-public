@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8fb">
+    <meta name="description" content="{% block description %}＝LOVEのメンバーや楽曲を見つける、ファンのための情報アプリ。{% endblock %}">
+    <title>{% block title %}＝LOVE | ファン情報アプリ{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="love-app">
+    <a class="skip-link" href="#main-content">本文へスキップ</a>
+    {% include 'partials/header.html' %}
+    <main id="main-content" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="page-container footer-inner">
+            <a class="footer-brand" href="/" aria-label="＝LOVE トップページ">＝LOVE<span>FAN INFORMATION</span></a>
+            <small>＝LOVE 非公式ファンアプリ</small>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<header class="site-header">
+    <div class="page-container header-inner">
+        <a class="site-brand" href="/" aria-label="＝LOVE トップページ">
+            <span class="brand-wordmark">＝LOVE<span class="brand-heart" aria-hidden="true">♡</span></span>
+            <span class="brand-caption">FAN INFORMATION</span>
+        </a>
+        <nav class="site-nav" aria-label="メインナビゲーション">
+            <a href="/"{% if request.path == '/' %} aria-current="page"{% endif %}>トップ</a>
+            <a href="/members"{% if request.path.startswith('/members') %} aria-current="page"{% endif %}>メンバー一覧</a>
+            <a href="/songs"{% if request.path.startswith('/songs') %} aria-current="page"{% endif %}>楽曲一覧</a>
+        </nav>
+    </div>
+</header>

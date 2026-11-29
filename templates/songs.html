@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}楽曲一覧 | ＝LOVE{% endblock %}
+{% block description %}＝LOVEの楽曲をリリース日順にチェック。各楽曲の詳細やセンターメンバー、歌唱分析をご紹介します。{% endblock %}
+
+{% block content %}
+<div class="songs-page">
+    <section class="songs-section page-container" aria-labelledby="songs-title">
+        <a class="songs-back" href="/"><span aria-hidden="true">←</span> トップページ</a>
+        <div class="songs-heading">
+            <p class="songs-eyebrow" lang="en">SONGS</p>
+            <h1 id="songs-title">＝LOVE楽曲一覧</h1>
+            <p class="songs-intro">楽曲情報・センター・歌唱分析をチェック。</p>
+        </div>
+
+        <form class="songs-sort" method="get" action="/songs">
+            <label for="songs-sort-order">並び順</label>
+            <select id="songs-sort-order" name="sort">
+                <option value="desc"{% if sort == "desc" %} selected{% endif %}>リリース日：新しい順</option>
+                <option value="asc"{% if sort == "asc" %} selected{% endif %}>リリース日：古い順</option>
+            </select>
+            <button type="submit">並べ替え</button>
+        </form>
+
+        <ul class="songs-list">
+            {% for song in songs %}
+            <li>
+                <a class="song-row" href="/songs/{{ song[0] }}">
+                    <span class="song-row-icon" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23V8l14-3v15M13 12l14-3"/><ellipse cx="9" cy="24" rx="4" ry="3"/><ellipse cx="23" cy="21" rx="4" ry="3"/></svg>
+                    </span>
+                    <div class="song-row-info">
+                        <h2 class="song-row-title">{{ song[1] }}</h2>
+                        <p class="song-row-release"><span>リリース日</span> {{ song[2] }}</p>
+                    </div>
+                    <span class="song-row-arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

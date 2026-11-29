@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ member['name'] }} | ＝LOVE メンバー詳細{% endblock %}
+{% block description %}＝LOVE {{ member['name'] }}の基本情報とセンター曲をご紹介します。{% endblock %}
+
+{% block content %}
+<div class="member-detail-page">
+    <div class="member-detail-shell page-container">
+        <a class="member-detail-back" href="/members"><span aria-hidden="true">←</span> メンバー一覧に戻る</a>
+
+        <article class="member-profile" aria-labelledby="member-name">
+            <div class="member-profile-content">
+                <p class="member-detail-eyebrow" lang="en">MEMBER PROFILE</p>
+                <h1 id="member-name">{{ member['name'] }}</h1>
+                <dl class="member-profile-facts">
+                    {% for label, key in [('生年月日', 'birthday'), ('出身地', 'birth_place'), ('身長', 'height'), ('血液型', 'blood_type')] %}
+                    <div class="member-profile-fact">
+                        <dt>{{ label }}</dt>
+                        <dd>{{ member[key] or '未登録' }}</dd>
+                    </div>
+                    {% endfor %}
+                </dl>
+            </div>
+        </article>
+
+        <section class="member-center-section" aria-labelledby="member-center-title">
+            <div class="member-center-heading">
+                <div>
+                    <p class="member-detail-eyebrow" lang="en">CENTER SONGS</p>
+                    <h2 id="member-center-title">センター曲</h2>
+                </div>
+                <span class="member-center-count">{{ center_songs|length }}曲</span>
+            </div>
+            {% if center_songs %}
+            <ul class="member-center-list">
+                {% for center_song in center_songs %}
+                <li>
+                    <a class="member-center-song" href="/songs/{{ center_song[1] }}">
+                        <span class="member-song-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23V8l14-3v15M13 12l14-3"/><ellipse cx="9" cy="24" rx="4" ry="3"/><ellipse cx="23" cy="21" rx="4" ry="3"/></svg>
+                        </span>
+                        <span class="member-song-title">{{ center_song[0] }}</span>
+                        <span class="member-song-arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="member-center-empty">センター曲はまだ登録されていません。</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

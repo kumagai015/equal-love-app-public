@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}SCHEDULE | ＝LOVE スケジュール{% endblock %}
+{% block description %}＝LOVEのスケジュール。ライブやイベント、メディア出演などの予定を日付別にチェックできます。{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/schedule.css') }}">
+<div class="schedule-page">
+    <section class="schedule-section page-container" aria-labelledby="schedule-title">
+        <a class="schedule-back" href="/"><span aria-hidden="true">←</span> トップページに戻る</a>
+        <header class="schedule-heading">
+            <h1 id="schedule-title" lang="en">SCHEDULE</h1>
+            <nav class="schedule-month-nav" aria-label="表示月の切り替え">
+                <a class="schedule-month-link" href="/schedule?year={{ prev_year }}&amp;month={{ prev_month }}" rel="prev" aria-label="{{ prev_year }}年{{ prev_month }}月のスケジュールへ"><span aria-hidden="true">‹</span> 前月</a>
+                <p class="schedule-month" aria-label="対象年月">
+                    <span class="schedule-month-caption">対象月のスケジュール</span>
+                    <time id="schedule-month"{% if schedules %} datetime="{{ '%04d-%02d'|format(schedules[0].year|int, schedules[0].month|int) }}"{% endif %}>{% if schedules %}{{ schedules[0].year }}年 <strong>{{ schedules[0].month }}</strong>月{% endif %}</time>
+                </p>
+                <a class="schedule-month-link" href="/schedule?year={{ next_year }}&amp;month={{ next_month }}" rel="next" aria-label="{{ next_year }}年{{ next_month }}月のスケジュールへ">次月 <span aria-hidden="true">›</span></a>
+            </nav>
+        </header>
+        <p class="schedule-guide">イベント名から公式サイトの詳細へ。<span>新しいタブで開きます。</span></p>
+        <ol class="schedule-list" aria-label="日付別スケジュール">
+            {% for schedule in schedules %}
+            {% if schedule.date and 1 <= schedule.date|int <= 31 %}
+            <li class="schedule-day{% if schedule.weekday == '土' %} schedule-saturday{% elif schedule.weekday == '日' %} schedule-sunday{% endif %}"
+                data-year="{{ schedule.year }}" data-month="{{ schedule.month }}" data-day="{{ schedule.date|int }}">
+                <h2 class="schedule-date">
+                    <time datetime="{{ '%04d-%02d-%02d'|format(schedule.year|int, schedule.month|int, schedule.date|int) }}">
+                        <span class="schedule-date-number">{{ '%02d'|format(schedule.date|int) }}</span>
+                        <span class="schedule-weekday">{{ schedule.weekday }}<span class="schedule-weekday-suffix">曜日</span></span>
+                    </time>
+                    <span class="schedule-today-label" hidden>TODAY</span>
+                </h2>
+                <div class="schedule-day-content">
+                    {% if schedule.events %}
+                    <ul class="schedule-events" aria-label="{{ schedule.month }}月{{ schedule.date }}日のイベント">
+                        {% for event in schedule.events %}
+                        <li class="schedule-event">
+                            <span class="schedule-category" data-category="{{ event.category|lower }}">{{ event.category }}</span>
+                            <a class="schedule-event-link" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">
+                                <span>{{ event.title }}</span><span class="schedule-link-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="schedule-empty">予定なし</p>
+                    {% endif %}
+                </div>
+            </li>
+            {% endif %}
+            {% endfor %}
+        </ol>
+        <p class="schedule-unavailable" role="status" hidden>スケジュール情報はまだありません。</p>
+    </section>
+</div>
+<script>
+    (() => {
+        // TODAYは日本時間の年月日で判定する。
+        const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric'
+        }).formatToParts(new Date());
+        const current = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+        const page = document.querySelector('.schedule-page');
+        const list = page.querySelector('.schedule-list');
+        const days = [...list.querySelectorAll('.schedule-day')];
+        days.sort((a, b) => Number(a.dataset.day) - Number(b.dataset.day));
+        for (const card of days) {
+            list.append(card);
+            if (Number(card.dataset.year) === current.year &&
+                Number(card.dataset.month) === current.month &&
+                Number(card.dataset.day) === current.day) {
+                card.classList.add('schedule-is-today');
+                card.querySelector('time').setAttribute('aria-current', 'date');
+                card.querySelector('.schedule-today-label').hidden = false;
+            }
+        }
+        page.querySelector('.schedule-unavailable').hidden = days.length > 0;
+        list.hidden = days.length === 0;
+    })();
+</script>
+{% endblock %}

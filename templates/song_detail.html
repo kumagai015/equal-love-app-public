@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ song[1] }} | ＝LOVE 楽曲詳細{% endblock %}
+{% block description %}＝LOVE「{{ song[1] }}」のリリース情報、センターメンバー、歌唱分析をご紹介します。{% endblock %}
+
+{% block content %}
+<div class="song-detail-page">
+    <div class="song-detail-shell page-container">
+        <a class="song-detail-back" href="/songs"><span aria-hidden="true">←</span> 楽曲一覧に戻る</a>
+
+        <section class="song-overview" aria-labelledby="song-title">
+            <p class="song-detail-eyebrow" lang="en">SONG DETAIL</p>
+            <h1 id="song-title">{{ song[1] }}</h1>
+            <dl class="song-metadata">
+                <div class="song-metadata-item">
+                    <dt>リリース日</dt>
+                    <dd>{{ song[2] }}</dd>
+                </div>
+                <div class="song-metadata-item song-centers">
+                    <dt>センターメンバー</dt>
+                    <dd>
+                        {% for center in centers %}
+                        <a class="song-center-link" href="/members/{{ center[1] }}">{{ center[0] }}<span aria-hidden="true">→</span></a>
+                        {% else %}
+                        <span class="song-center-none">なし</span>
+                        {% endfor %}
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <div class="song-analysis">
+                <section class="song-detail-panel" aria-labelledby="song-member-chart-title">
+                    <div class="song-panel-heading">
+                        <p class="song-detail-eyebrow" lang="en">MEMBER VOCALS</p>
+                        <h2 id="song-member-chart-title">メンバー別歌唱回数</h2>
+                    </div>
+                    {% if members and values %}
+                    <div class="song-chart song-member-chart" style="height: {{ [260, members|length * 30 + 48]|max }}px;">
+                        <canvas id="chart" role="img" aria-labelledby="song-member-chart-title">{% for name in members %}{{ name }}：{{ values[loop.index0] }}回{% if not loop.last %}、{% endif %}{% endfor %}</canvas>
+                    </div>
+                    {% else %}
+                    <p class="song-detail-empty">この楽曲の歌唱分析データは現在利用できません。</p>
+                    {% endif %}
+                </section>
+
+                <section class="song-detail-panel" aria-labelledby="song-type-chart-title">
+                    <div class="song-panel-heading">
+                        <p class="song-detail-eyebrow" lang="en">PART TYPES</p>
+                        <h2 id="song-type-chart-title">タイプ別歌唱回数</h2>
+                    </div>
+                    {% if types and type_values %}
+                    <div class="song-chart song-type-chart">
+                        <canvas id="pieChart" role="img" aria-labelledby="song-type-chart-title">{% for type in types %}{{ type }}：{{ type_values[loop.index0] }}回{% if not loop.last %}、{% endif %}{% endfor %}</canvas>
+                    </div>
+                    {% else %}
+                    <p class="song-detail-empty">この楽曲の歌唱分析データは現在利用できません。</p>
+                    {% endif %}
+                </section>
+        </div>
+    </div>
+</div>
+
+{% if (members and values) or (types and type_values) %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (() => {
+        const members = {{ members|tojson }};
+        const values = {{ values|tojson }};
+        const types = {{ types|tojson }};
+        const typeValues = {{ type_values|tojson }};
+        const pageStyle = getComputedStyle(document.querySelector('.song-detail-page'));
+        const pink = pageStyle.getPropertyValue('--pink').trim();
+        const muted = pageStyle.getPropertyValue('--muted').trim();
+        const line = pageStyle.getPropertyValue('--line').trim();
+        const fontFamily = pageStyle.fontFamily;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const memberCanvas = document.getElementById('chart');
+        const typeCanvas = document.getElementById('pieChart');
+
+        if (memberCanvas) {
+            new Chart(memberCanvas, {
+                type: 'bar',
+                data: {
+                    labels: members,
+                    datasets: [{
+                        label: '歌唱回数',
+                        data: values,
+                        backgroundColor: pink,
+                        borderRadius: 5,
+                        maxBarThickness: 18
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: reducedMotion ? false : undefined,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: line },
+                            ticks: { precision: 0, color: muted, font: { family: fontFamily, size: 11 } }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { autoSkip: false, color: muted, font: { family: fontFamily, size: 11 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        if (typeCanvas) {
+            new Chart(typeCanvas, {
+                type: 'pie',
+                data: {
+                    labels: types,
+                    datasets: [{
+                        data: typeValues,
+                        backgroundColor: [pink, '#e9a3bf', '#b6a2d1'],
+                        borderColor: '#fff',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: reducedMotion ? false : undefined,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: muted, boxWidth: 12, padding: 16, font: { family: fontFamily, size: 12 } }
+                        }
+                    }
+                }
+            });
+        }
+    })();
+</script>
+{% endif %}
+{% endblock %}

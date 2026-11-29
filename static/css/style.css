@@ -1,0 +1,272 @@
+/* 共通レイアウト。love-app 内に限定し、未移行の画面に影響させない。 */
+.love-app {
+    --pink: #c94178;
+    --pink-deep: #af3265;
+    --pink-light: #fff1f6;
+    --ink: #493842;
+    --muted: #806c77;
+    --line: #f2dfe7;
+    --shadow: 0 12px 36px rgb(137 66 97 / 6%);
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin: 0;
+    background: #fffcfd;
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: anywhere;
+}
+
+.love-app *,
+.love-app *::before,
+.love-app *::after { box-sizing: border-box; }
+.love-app :where(h1, h2, h3, p) { margin: 0; }
+.love-app a { color: inherit; text-decoration: none; }
+.love-app a:focus-visible { outline: 3px solid var(--pink); outline-offset: 6px; }
+.love-app svg { display: block; width: 32px; height: 32px; }
+.love-app .page-container { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
+.love-app .skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: #fff;
+    transform: translateY(-160%);
+}
+.love-app .skip-link:focus { transform: translateY(0); }
+.love-app #main-content { flex: 1; }
+.love-app .site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.love-app .header-inner { min-height: 100px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.love-app .site-brand { display: inline-flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.love-app .brand-wordmark { color: var(--pink); font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -1.5px; }
+.love-app .brand-heart { margin-left: 5px; font-size: 25px; }
+.love-app .brand-caption { margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: 2.8px; }
+.love-app .site-nav { display: flex; align-items: center; gap: 12px; }
+.love-app .site-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 22px; border-radius: 999px; font-size: 13px; transition: background-color .2s, color .2s; }
+.love-app .site-nav a:hover,
+.love-app .site-nav a[aria-current="page"] { background: var(--pink-light); color: var(--pink-deep); }
+.love-app .site-footer { border-top: 1px solid var(--line); background: #fff; }
+.love-app .footer-inner { padding-block: 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.love-app .footer-brand { color: var(--pink); font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-size: 24px; font-weight: 700; line-height: 1.3; }
+.love-app .footer-brand span { display: block; font-size: 8px; font-weight: 500; letter-spacing: 1.5px; }
+.love-app .footer-inner p { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+.love-app .footer-inner small { color: var(--muted); font-size: 10px; }
+
+/* トップページ */
+.love-app .explore-section { padding-block: 56px 64px; }
+.love-app .section-heading { margin-bottom: 30px; }
+.love-app .section-heading h1 { font-size: 25px; font-weight: 500; letter-spacing: .02em; }
+.love-app .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.love-app .feature-card { position: relative; overflow: hidden; padding: 30px 34px 24px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.love-app .feature-card:hover { transform: translateY(-4px); border-color: #e5a3bf; box-shadow: 0 16px 35px rgb(137 66 97 / 11%); }
+.love-app .feature-songs { background: #fff9fc; }
+.love-app .card-topline { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+.love-app .feature-icon { display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 18px; background: var(--pink-light); color: var(--pink); }
+.love-app .feature-songs .feature-icon { background: #f9e6ef; }
+.love-app .card-category { color: var(--pink-deep); font-family: "Trebuchet MS", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2.1px; }
+.love-app .card-number { margin-left: auto; color: #a98596; font-family: Georgia, serif; font-size: 19px; font-style: italic; }
+.love-app .feature-card h2 { position: relative; z-index: 1; margin-top: 23px; font-size: 23px; letter-spacing: .06em; }
+.love-app .feature-card > p { position: relative; z-index: 1; margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 2; }
+.love-app .card-bottomline { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--pink-deep); font-size: 12px; }
+.love-app .card-arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--pink-light); font-size: 19px; transition: background-color .2s, color .2s; }
+.love-app .feature-card:hover .card-arrow { background: var(--pink); color: #fff; }
+.love-app .card-decoration { position: absolute; right: 22px; top: 75px; color: #fbeaf1; font-family: Georgia, serif; font-size: 125px; line-height: 1; transform: rotate(12deg); pointer-events: none; }
+.love-app .feature-songs .card-decoration { color: #f7e5ee; }
+
+/* メンバー一覧。このページ内だけに適用する。 */
+.love-app .members-page .members-section { padding-block: 32px 64px; }
+.love-app .members-page .members-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 12px; }
+.love-app .members-page .members-back:hover { color: var(--pink-deep); }
+.love-app .members-page .members-heading { margin-block: 24px 32px; }
+.love-app .members-page .members-eyebrow { margin-bottom: 8px; color: var(--pink-deep); font-family: "Trebuchet MS", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+.love-app .members-page .members-heading h1 { font-size: 28px; font-weight: 500; letter-spacing: .04em; }
+.love-app .members-page .members-intro { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.love-app .members-page .members-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 26px; margin: 0; padding: 0; list-style: none; }
+.love-app .members-page .members-grid > li { min-width: 0; }
+.love-app .members-page .member-card { display: flex; flex-direction: column; height: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.love-app .members-page .member-card:hover { transform: translateY(-4px); border-color: #e5a3bf; box-shadow: 0 16px 35px rgb(137 66 97 / 11%); }
+.love-app .members-page .member-card-nameplate { display: grid; place-items: center; min-height: 144px; padding: 24px 12px; border-radius: 16px; background: var(--pink-light); text-align: center; }
+.love-app .members-page .member-card-content { display: flex; flex: 1; flex-direction: column; padding: 12px 10px 8px; }
+.love-app .members-page .member-card-name { margin: 0; color: var(--pink-deep); font-size: 20px; font-weight: 700; letter-spacing: .06em; }
+.love-app .members-page .member-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--pink-deep); font-size: 12px; }
+.love-app .members-page .member-card-arrow { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--pink-light); font-size: 19px; transition: background-color .2s, color .2s; }
+.love-app .members-page .member-card:hover .member-card-arrow,
+.love-app .members-page .member-card:focus-visible .member-card-arrow { background: var(--pink); color: #fff; }
+
+/* メンバー詳細。このページ内だけに適用する。 */
+.love-app .member-detail-page .member-detail-shell { padding-block: 32px 64px; }
+.love-app .member-detail-page .member-detail-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 12px; }
+.love-app .member-detail-page .member-detail-back:hover { color: var(--pink-deep); }
+.love-app .member-detail-page .member-profile { margin-top: 24px; padding: 32px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.love-app .member-detail-page .member-profile-content { min-width: 0; }
+.love-app .member-detail-page .member-detail-eyebrow { margin-bottom: 8px; color: var(--pink-deep); font-family: "Trebuchet MS", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+.love-app .member-detail-page .member-profile h1 { font-size: 32px; font-weight: 500; letter-spacing: .06em; }
+.love-app .member-detail-page .member-profile-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin: 24px 0 0; }
+.love-app .member-detail-page .member-profile-fact { min-width: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.love-app .member-detail-page .member-profile-fact dt { margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+.love-app .member-detail-page .member-profile-fact dd { margin: 0; font-size: 14px; line-height: 1.9; white-space: pre-line; }
+.love-app .member-detail-page .member-center-section { margin-top: 40px; }
+.love-app .member-detail-page .member-center-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.love-app .member-detail-page .member-center-heading h2 { font-size: 23px; font-weight: 500; letter-spacing: .04em; }
+.love-app .member-detail-page .member-center-count { flex-shrink: 0; padding: 5px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--pink-deep); font-size: 12px; }
+.love-app .member-detail-page .member-center-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.love-app .member-detail-page .member-center-list > li { min-width: 0; }
+.love-app .member-detail-page .member-center-song { display: flex; align-items: center; gap: 16px; height: 100%; min-height: 88px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.love-app .member-detail-page .member-center-song:hover { transform: translateY(-3px); border-color: #e5a3bf; box-shadow: 0 12px 28px rgb(137 66 97 / 11%); }
+.love-app .member-detail-page .member-song-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; background: var(--pink-light); color: var(--pink); }
+.love-app .member-detail-page .member-song-icon svg { width: 26px; height: 26px; }
+.love-app .member-detail-page .member-song-title { min-width: 0; font-size: 14px; }
+.love-app .member-detail-page .member-song-arrow { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; margin-left: auto; border-radius: 50%; background: var(--pink-light); color: var(--pink-deep); font-size: 19px; transition: background-color .2s, color .2s; }
+.love-app .member-detail-page .member-center-song:hover .member-song-arrow,
+.love-app .member-detail-page .member-center-song:focus-visible .member-song-arrow { background: var(--pink); color: #fff; }
+.love-app .member-detail-page .member-center-empty { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--muted); font-size: 13px; }
+
+/* 楽曲一覧。このページ内だけに適用する。 */
+.love-app .songs-page .songs-section { padding-block: 32px 64px; }
+.love-app .songs-page .songs-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 12px; }
+.love-app .songs-page .songs-back:hover { color: var(--pink-deep); }
+.love-app .songs-page .songs-heading { margin-block: 24px 28px; }
+.love-app .songs-page .songs-eyebrow { margin-bottom: 8px; color: var(--pink-deep); font-family: "Trebuchet MS", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+.love-app .songs-page .songs-heading h1 { font-size: 28px; font-weight: 500; letter-spacing: .04em; }
+.love-app .songs-page .songs-intro { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.love-app .songs-page .songs-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; padding-block: 14px; border-block: 1px solid var(--line); }
+.love-app .songs-page .songs-sort label { margin-right: auto; color: var(--muted); font-size: 12px; }
+.love-app .songs-page .songs-sort select { min-width: 0; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.love-app .songs-page .songs-sort button { flex-shrink: 0; min-height: 44px; padding: 9px 20px; border: 1px solid var(--pink); border-radius: 12px; background: var(--pink); color: #fff; font: inherit; font-size: 13px; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.love-app .songs-page .songs-sort button:hover { border-color: var(--pink-deep); background: var(--pink-deep); }
+.love-app .songs-page .songs-sort :is(select, button):focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.love-app .songs-page .songs-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.love-app .songs-page .songs-list > li { min-width: 0; }
+.love-app .songs-page .song-row { display: flex; align-items: center; gap: 16px; min-height: 66px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: background-color .2s, border-color .2s; }
+.love-app .songs-page .song-row:hover { border-color: #e5a3bf; background: #fff9fc; }
+.love-app .songs-page .song-row-icon { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 11px; background: var(--pink-light); color: var(--pink); }
+.love-app .songs-page .song-row-icon svg { width: 22px; height: 22px; }
+.love-app .songs-page .song-row-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; flex: 1; min-width: 0; gap: 8px 24px; }
+.love-app .songs-page .song-row-title { min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.6; }
+.love-app .songs-page .song-row-release { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.love-app .songs-page .song-row-release span { margin-right: 8px; font-size: 11px; }
+.love-app .songs-page .song-row-arrow { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--pink-light); color: var(--pink-deep); font-size: 17px; transition: background-color .2s, color .2s; }
+.love-app .songs-page .song-row:hover .song-row-arrow,
+.love-app .songs-page .song-row:focus-visible .song-row-arrow { background: var(--pink); color: #fff; }
+
+/* 楽曲詳細。このページ内だけに適用する。 */
+.love-app .song-detail-page .song-detail-shell { padding-block: 32px 64px; }
+.love-app .song-detail-page .song-detail-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 12px; }
+.love-app .song-detail-page .song-detail-back:hover { color: var(--pink-deep); }
+.love-app .song-detail-page .song-overview { margin-top: 24px; padding: 32px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.love-app .song-detail-page .song-detail-eyebrow { margin-bottom: 8px; color: var(--pink-deep); font-family: "Trebuchet MS", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+.love-app .song-detail-page .song-overview h1 { font-size: 32px; font-weight: 500; line-height: 1.6; letter-spacing: .04em; }
+.love-app .song-detail-page .song-metadata { display: flex; flex-wrap: wrap; align-items: start; gap: 20px 40px; margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.love-app .song-detail-page .song-metadata-item { min-width: 0; }
+.love-app .song-detail-page .song-metadata dt { margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+.love-app .song-detail-page .song-metadata dd { margin: 0; font-size: 14px; }
+.love-app .song-detail-page .song-centers { flex: 1 1 220px; }
+.love-app .song-detail-page .song-centers dd { display: flex; flex-wrap: wrap; gap: 8px; }
+.love-app .song-detail-page .song-center-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--pink-light); color: var(--pink-deep); font-size: 13px; transition: border-color .2s, background-color .2s; }
+.love-app .song-detail-page .song-center-link:hover { border-color: #e5a3bf; background: #fbe4ee; }
+.love-app .song-detail-page .song-center-none { color: var(--muted); }
+.love-app .song-detail-page .song-detail-panel { min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.love-app .song-detail-page .song-panel-heading { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.love-app .song-detail-page .song-panel-heading h2 { font-size: 20px; font-weight: 500; letter-spacing: .02em; }
+.love-app .song-detail-page .song-analysis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; min-width: 0; gap: 24px; margin-top: 28px; }
+.love-app .song-detail-page .song-chart { position: relative; min-width: 0; width: 100%; }
+.love-app .song-detail-page .song-type-chart { height: 300px; max-width: 360px; margin-inline: auto; }
+.love-app .song-detail-page .song-detail-empty { padding-block: 10px; color: var(--muted); font-size: 13px; line-height: 2; }
+
+@media (max-width: 900px) {
+    .love-app .page-container { width: calc(100% - 48px); }
+    .love-app .feature-card { padding: 26px 24px 20px; }
+    .love-app .feature-card > p { font-size: 12px; }
+}
+
+@media (max-width: 640px) {
+    .love-app .page-container { width: calc(100% - 40px); }
+    .love-app .header-inner { min-height: auto; flex-direction: column; gap: 17px; padding-block: 20px 13px; }
+    .love-app .brand-wordmark { font-size: 29px; }
+    .love-app .brand-caption { font-size: 8px; }
+    .love-app .site-nav { width: 100%; justify-content: center; gap: 4px; }
+    .love-app .site-nav a { padding: 8px 16px; font-size: 12px; white-space: nowrap; }
+    .love-app .explore-section { padding-block: 32px 40px; }
+    .love-app .section-heading { margin-bottom: 22px; }
+    .love-app .section-heading h1 { font-size: 21px; }
+    .love-app .feature-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .love-app .feature-card { padding: 24px; border-radius: 22px; }
+    .love-app .feature-card h2 { margin-top: 18px; font-size: 22px; }
+    .love-app .feature-card > p { font-size: 12px; }
+    .love-app .card-bottomline { margin-top: 20px; padding-top: 15px; }
+    .love-app .footer-inner { flex-wrap: wrap; gap: 17px; padding-block: 25px; }
+    .love-app .footer-inner p { font-size: 10px; }
+    .love-app .footer-inner small { flex-basis: 100%; font-size: 9px; }
+}
+
+@media (max-width: 640px) {
+    .love-app .members-page .members-section { padding-block: 20px 40px; }
+    .love-app .members-page .members-heading { margin-block: 16px 24px; }
+    .love-app .members-page .members-heading h1 { font-size: 23px; }
+    .love-app .members-page .members-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+    .love-app .members-page .member-card { padding: 8px; border-radius: 20px; }
+    .love-app .members-page .member-card-nameplate { min-height: 112px; padding: 20px 8px; border-radius: 13px; }
+    .love-app .members-page .member-card-content { padding: 14px 4px 6px; }
+    .love-app .members-page .member-card-name { font-size: 17px; letter-spacing: .02em; }
+    .love-app .members-page .member-card-bottom { font-size: 10px; }
+    .love-app .members-page .member-card-arrow { width: 28px; height: 28px; font-size: 17px; }
+}
+
+@media (max-width: 380px) {
+    .love-app .members-page .members-grid { grid-template-columns: minmax(0, 1fr); }
+    .love-app .members-page .member-card-content { padding: 16px 12px 10px; }
+    .love-app .members-page .member-card-name { font-size: 20px; }
+    .love-app .members-page .member-card-bottom { font-size: 12px; }
+}
+
+@media (max-width: 640px) {
+    .love-app .member-detail-page .member-detail-shell { padding-block: 20px 40px; }
+    .love-app .member-detail-page .member-profile { margin-top: 16px; padding: 20px; border-radius: 22px; }
+    .love-app .member-detail-page .member-profile h1 { font-size: 27px; }
+    .love-app .member-detail-page .member-profile-facts { gap: 16px; }
+    .love-app .member-detail-page .member-center-section { margin-top: 32px; }
+    .love-app .member-detail-page .member-center-heading { margin-bottom: 18px; }
+    .love-app .member-detail-page .member-center-heading h2 { font-size: 21px; }
+    .love-app .member-detail-page .member-center-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .love-app .member-detail-page .member-center-song { min-height: 80px; padding: 16px; gap: 12px; }
+    .love-app .member-detail-page .member-song-icon { width: 38px; height: 38px; border-radius: 12px; }
+    .love-app .member-detail-page .member-song-title { font-size: 13px; }
+}
+
+@media (max-width: 640px) {
+    .love-app .songs-page .songs-section { padding-block: 20px 40px; }
+    .love-app .songs-page .songs-heading { margin-block: 16px 24px; }
+    .love-app .songs-page .songs-heading h1 { font-size: 23px; }
+    .love-app .songs-page .songs-sort label { flex-basis: 100%; }
+    .love-app .songs-page .songs-sort select { flex: 1; width: 0; font-size: 12px; }
+    .love-app .songs-page .songs-sort button { padding-inline: 14px; font-size: 12px; }
+    .love-app .songs-page .song-row { gap: 12px; padding: 12px; border-radius: 14px; }
+    .love-app .songs-page .song-row-icon { width: 30px; height: 30px; border-radius: 10px; }
+    .love-app .songs-page .song-row-info { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .love-app .songs-page .song-row-title { font-size: 15px; }
+    .love-app .songs-page .song-row-release { font-size: 11px; }
+    .love-app .songs-page .song-row-release span { font-size: 10px; }
+}
+
+@media (max-width: 640px) {
+    .love-app .song-detail-page .song-detail-shell { padding-block: 20px 40px; }
+    .love-app .song-detail-page .song-overview { margin-top: 16px; padding: 22px 20px; border-radius: 22px; }
+    .love-app .song-detail-page .song-overview h1 { font-size: 25px; }
+    .love-app .song-detail-page .song-metadata { flex-direction: column; gap: 18px; margin-top: 20px; padding-top: 18px; }
+    .love-app .song-detail-page .song-centers { flex: auto; }
+    .love-app .song-detail-page .song-detail-panel { padding: 22px 18px; border-radius: 22px; }
+    .love-app .song-detail-page .song-panel-heading { margin-bottom: 16px; padding-bottom: 16px; }
+    .love-app .song-detail-page .song-panel-heading h2 { font-size: 19px; }
+    .love-app .song-detail-page .song-analysis { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+    .love-app .song-detail-page .song-type-chart { height: 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .love-app *, .love-app *::before, .love-app *::after { transition: none !important; }
+}
